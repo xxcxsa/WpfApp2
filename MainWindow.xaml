@@ -1,0 +1,39 @@
+<Window x:Class="WpfApp2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Многопоточность Практика" Width="650" Height="450">
+<Grid Margin="10">
+    <StackPanel>
+
+        <!-- 1 Задание -->
+        <TextBlock Text="1) Запуск Notepad + Process.Exited" FontSize="16" Margin="0 10"/>
+        <Button Content="Запустить Notepad" Click="StartNotepad_Click" Width="200"/>
+        <TextBlock x:Name="notepadStatus" Margin="5"/>
+
+        <Separator Margin="10"/>
+
+        <!-- 2 Задание -->
+        <TextBlock Text="2) Фоновая загрузка файла + ProgressBar + Stop" FontSize="16"/>
+        <WrapPanel Margin="5">
+            <Button Content="Загрузить файл" Click="LoadFile_Click" Width="150"/>
+            <Button Content="Остановить" Click="StopLoad_Click" Width="150" Margin="10,0"/>
+        </WrapPanel>
+        <ProgressBar x:Name="progressBar" Height="25" Width="400"/>
+        <TextBlock x:Name="fileStatus" Margin="5"/>
+
+        <Separator Margin="10"/>
+
+        <!-- 3 Задание -->
+        <TextBlock Text="3) lock синхронизация потоков" FontSize="16"/>
+        <Button Content="Запустить инкремент" Click="StartCounter_Click" Width="200"/>
+        <TextBlock x:Name="counterResult" Margin="5"/>
+
+        <Separator Margin="10"/>
+
+        <!-- 4 Задание -->
+        <TextBlock Text="4) SemaphoreSlim ограничение до 3 потоков" FontSize="16"/>
+        <Button Content="Запуск потоков (10)" Click="StartSemaphore_Click" Width="230"/>
+        <TextBlock x:Name="semOutput" Margin="5"/>
+    </StackPanel>
+</Grid>
+</Window>
